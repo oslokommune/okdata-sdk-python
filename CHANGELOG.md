@@ -1,3 +1,8 @@
+## ?.?.? - Unreleased
+
+* Requests that time out while waiting for a response are no longer sent again.
+* The default request timeout has been raised from 10 to 15 seconds.
+
 ## 5.0.0 - 2026-11-12
 
 * Added support for Python 3.15.
