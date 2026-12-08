@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="okdata-sdk",
-    version="5.0.0",
+    version="5.1.0",
     author="Oslo kommune",
     author_email="dataspeilet@oslo.kommune.no",
     description="SDK for data services provided by Oslo kommune",

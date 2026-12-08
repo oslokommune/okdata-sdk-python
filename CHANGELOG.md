@@ -1,4 +1,4 @@
-## ?.?.? - Unreleased
+## 5.1.0 - 2026-12-08
 
 * Requests that time out while waiting for a response are no longer sent again.
 * The default request timeout has been raised from 10 to 15 seconds.
