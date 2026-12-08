@@ -13,7 +13,7 @@ class TimeoutHTTPAdapter(HTTPAdapter):
     """HTTP adapter with a default timeout."""
 
     def send(self, request, *args, **kwargs):
-        kwargs["timeout"] = 10  # Defualt timeout (seconds)
+        kwargs["timeout"] = 15  # Default timeout (seconds)
         return super().send(request, *args, **kwargs)
 
 
@@ -68,6 +68,9 @@ class SDK:
         #  https://findwork.dev/blog/advanced-usage-python-requests-timeouts-retries-hooks/#retry-on-failure
         retry_strategy = Retry(
             status=retries,
+            # Never send a request again when it times out while waiting for the
+            # response, as the server may still be handling it.
+            read=False,
             status_forcelist=[429, 500, 502, 503, 504],
             backoff_factor=1,
             allowed_methods=[
